@@ -1,0 +1,481 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const proMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Pro (£39 one-time)')}`;
+const agencyMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Agency Licence (£99 one-time)')}`;
+const dfyMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('UK Store DMCC Audit & Setup Inquiry (£349 fixed fee)')}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SubClear UK — UK DMCC Subscription Checkout & Cancellation Guard for WooCommerce',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'WordPress / WooCommerce, Browser-Local Web Tool',
+    url: `${SITE_CONFIG.siteUrl}/`,
+    offers: [
+      { '@type': 'Offer', price: '0', priceCurrency: 'GBP', name: 'Core Plugin & Generator (GPLv2)' },
+      { '@type': 'Offer', price: '39.00', priceCurrency: 'GBP', name: 'SubClear UK Pro (Single Store)' },
+      { '@type': 'Offer', price: '99.00', priceCurrency: 'GBP', name: 'SubClear UK Agency (15 Stores)' },
+    ],
+  },
+];
+
+const auditItems = [
+  'Isolated Key Pre-Contract Information box directly above checkout payment button (DMCC s. 256)',
+  'No pre-ticked "Subscribe & Save" default selections on product or cart pages',
+  'Final checkout button explicitly indicates recurring payment obligation (DMCC s. 257)',
+  'Initial 14-day statutory cooling-off period clearly disclosed before checkout (DMCC s. 264)',
+  'Fresh 14-day cooling-off right honoured when a free/discounted trial converts to paid (DMCC s. 265)',
+  'Fresh 14-day cooling-off right honoured on 12-month automatic renewals (DMCC s. 265)',
+  'Standalone pre-trial and 6-month / annual statutory renewal reminders configured (DMCC s. 258)',
+  'Straightforward online cancellation page reachable without phone calls or retention loops (DMCC s. 260)',
+  'Durable written confirmation email dispatched immediately upon receiving cancellation notice',
+  'Timestamped audit trail kept for pre-contract disclosures and cancellation requests',
+];
+---
+
+<BaseLayout
+  title="SubClear UK — UK DMCC Subscription Checkout Box, Reminder Calendar & WooCommerce Plugin"
+  description="Practical UK DMCC Act (SI 2026/1365, effective 1 January 2027) compliance toolkit for WooCommerce and Shopify stores: generate compliant pre-contract summaries, statutory reminder dates, and install the free GPLv2 WooCommerce plugin."
+  jsonLd={jsonLd}
+>
+  <!-- Masthead -->
+  <section id="generator" class="border-b border-[#D8D5CC] bg-[#F5F4EF]">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F5257]">
+          UK DMCC Act 2024 · SI 2026/1365 · Effective 1 January 2027
+        </p>
+        <h1 class="mt-2.5 text-3xl font-semibold tracking-tight text-[#111827] sm:text-[40px] sm:leading-[1.15]">
+          UK DMCC subscription checkout summaries, statutory reminder dates, and WooCommerce guard.
+        </h1>
+        <p class="mt-3.5 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
+          Generate a clear Key Pre-Contract Information box (HTML snippet for Shopify or custom stores), calculate exact
+          cooling-off and 6-month reminder dates, or install the free open-source WooCommerce plugin directly on your site.
+          Runs locally in your browser with no account required.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-3 text-xs">
+          <a
+            href={SITE_CONFIG.freeZipPath}
+            download
+            class="rounded-md bg-[#1D3557] px-4 py-2.5 font-medium text-white transition hover:bg-[#13253E]"
+          >
+            Download Free WooCommerce Plugin v1.0.0 (.zip) ↓
+          </a>
+          <a
+            href="/uk-dmcc-woocommerce-checklist/"
+            class="rounded-md border border-[#C7C3B8] bg-white px-4 py-2.5 font-medium text-[#111827] transition hover:border-[#1D3557]"
+          >
+            Read SI 2026/1365 Merchant Checklist
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Browser-Local Workbench -->
+      <div class="mt-8 grid gap-6 lg:grid-cols-12">
+        <!-- Controls Panel -->
+        <div class="rounded-lg border border-[#D8D5CC] bg-white p-5 lg:col-span-5 space-y-4">
+          <div class="border-b border-[#ECEAE1] pb-3">
+            <h2 class="text-sm font-semibold text-[#111827]">Subscription terms</h2>
+            <p class="mt-0.5 text-xs text-[#4B5563]">Adjust values to update the checkout summary box, HTML snippet, and statutory calendar.</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="f-trader" class="block font-medium text-[#111827]">Trader legal name</label>
+              <input id="f-trader" type="text" value="Cotswold Roasters Ltd" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#111827]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="f-cycle" class="block font-medium text-[#111827]">Billing cycle</label>
+                <select id="f-cycle" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-2.5 py-2 text-xs text-[#111827]">
+                  <option value="monthly" selected>Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="annual">Annual (12 months)</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-price" class="block font-medium text-[#111827]">Recurring price (£)</label>
+                <input id="f-price" type="text" value="24.00" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 font-mono text-xs text-[#111827]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="f-trial-days" class="block font-medium text-[#111827]">Trial / intro days</label>
+                <input id="f-trial-days" type="number" min="0" max="365" value="14" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 font-mono text-xs text-[#111827]" />
+              </div>
+              <div>
+                <label for="f-trial-price" class="block font-medium text-[#111827]">Intro price (£)</label>
+                <input id="f-trial-price" type="text" value="0.00" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 font-mono text-xs text-[#111827]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="f-start" class="block font-medium text-[#111827]">Example sign-up date</label>
+                <input id="f-start" type="date" value="2027-01-01" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-2.5 py-2 font-mono text-xs text-[#111827]" />
+              </div>
+              <div>
+                <label for="f-email" class="block font-medium text-[#111827]">Cancellation email</label>
+                <input id="f-email" type="email" value="support@example.co.uk" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#111827]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-cancel-url" class="block font-medium text-[#111827]">Online cancellation URL</label>
+              <input id="f-cancel-url" type="url" value="https://example.co.uk/cancel-subscription/" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 font-mono text-xs text-[#111827]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="rounded-lg border border-[#D8D5CC] bg-white overflow-hidden lg:col-span-7 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8D5CC] bg-[#ECEAE1]/70 px-4 py-2.5">
+            <div class="inline-flex rounded-md border border-[#D8D5CC] bg-white p-0.5 text-xs font-medium" role="tablist">
+              <button type="button" data-tab="preview" class="tab-btn cursor-pointer rounded bg-[#1D3557] px-3 py-1.5 text-white">Checkout Box &amp; HTML</button>
+              <button type="button" data-tab="calendar" class="tab-btn cursor-pointer rounded px-3 py-1.5 text-[#4B5563]">Reminder Calendar</button>
+              <button type="button" data-tab="audit" class="tab-btn cursor-pointer rounded px-3 py-1.5 text-[#4B5563]">10-Point Audit</button>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="btn-copy-html" class="cursor-pointer rounded border border-[#C7C3B8] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D3557]">
+                Copy HTML Snippet
+              </button>
+              <button type="button" id="btn-export-csv" class="cursor-pointer rounded bg-[#0F5257] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0A3C40]">
+                Export Schedule CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Live Preview & HTML -->
+          <div id="pane-preview" class="p-5 space-y-4">
+            <div id="live-box-preview" class="rounded border border-[#D8D5CC] border-l-4 border-l-[#1D3557] bg-[#FAF9F5] p-4 text-xs leading-relaxed"></div>
+            <div>
+              <div class="mb-1.5 flex items-center justify-between text-[11px] font-mono text-[#4B5563]">
+                <span>EMBEDDABLE HTML SNIPPET (SHOPIFY / CUSTOM CHECKOUT)</span>
+                <span id="copy-status" class="text-[#0F5257]"></span>
+              </div>
+              <pre id="html-snippet-code" class="max-h-44 overflow-auto rounded border border-[#D8D5CC] bg-[#111827] p-3 font-mono text-[11px] leading-relaxed text-[#E5E7EB]"></pre>
+            </div>
+          </div>
+
+          <!-- Tab 2: Statutory Reminder Calendar -->
+          <div id="pane-calendar" class="hidden p-5 space-y-3">
+            <p class="text-xs text-[#4B5563]">
+              Statutory notice &amp; cooling-off dates calculated under UK DMCC Act 2024 (SI 2026/1365) from your example sign-up date:
+            </p>
+            <div class="overflow-x-auto rounded border border-[#D8D5CC]">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[#D8D5CC] bg-[#ECEAE1]/70 font-mono text-[11px] uppercase text-[#4B5563]">
+                    <th class="px-3.5 py-2.5">Milestone</th>
+                    <th class="px-3.5 py-2.5">Target Date</th>
+                    <th class="px-3.5 py-2.5">Statute</th>
+                  </tr>
+                </thead>
+                <tbody id="calendar-tbody" class="divide-y divide-[#ECEAE1]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: 10-Point Readiness Audit -->
+          <div id="pane-audit" class="hidden p-5 space-y-3">
+            <div class="flex items-center justify-between rounded border border-[#D8D5CC] bg-[#FAF9F5] px-3.5 py-2.5 text-xs">
+              <span class="font-medium text-[#111827]">Store DMCC readiness score</span>
+              <span id="audit-score" class="font-mono font-semibold text-[#0F5257]">0 / 10 passed</span>
+            </div>
+            <div class="space-y-2 text-xs text-[#374151]">
+              {auditItems.map((item, idx) => (
+                <label class="flex cursor-pointer items-start gap-2.5 rounded border border-[#ECEAE1] p-2.5 hover:bg-[#FAF9F5]">
+                  <input type="checkbox" class="audit-check mt-0.5 h-3.5 w-3.5 accent-[#1D3557]" data-idx={idx} />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What the Free Plugin vs Pro Handles -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold tracking-tight text-[#111827] sm:text-2xl">Built for WooCommerce Subscriptions &amp; UK B2C stores</h2>
+      <p class="mt-1 text-sm text-[#4B5563]">Everything executes locally inside your own WordPress database with zero SaaS monthly billing per order.</p>
+    </div>
+
+    <div class="mt-6 grid gap-5 md:grid-cols-3 text-xs">
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-5">
+        <span class="font-mono text-[11px] font-semibold text-[#0F5257]">DMCC s. 256–257</span>
+        <h3 class="mt-2 text-sm font-semibold text-[#111827]">Isolated checkout summary &amp; consent</h3>
+        <p class="mt-1.5 leading-relaxed text-[#4B5563]">
+          Injects a clear Key Pre-Contract Information card directly above WooCommerce’s Place Order button, updates the button text to state recurring payment, and saves a UTC consent timestamp in HPOS order meta.
+        </p>
+      </div>
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-5">
+        <span class="font-mono text-[11px] font-semibold text-[#0F5257]">DMCC s. 260</span>
+        <h3 class="mt-2 text-sm font-semibold text-[#111827]">1-click online cancellation hub</h3>
+        <p class="mt-1.5 leading-relaxed text-[#4B5563]">
+          Embed <code>[subclear_cancel_hub]</code> on any WordPress page so UK customers can cancel online without phone traps. Dispatches written confirmation emails to both subscriber and admin and keeps an audit log.
+        </p>
+      </div>
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-5">
+        <span class="font-mono text-[11px] font-semibold text-[#0F5257]">DMCC s. 258–259 (Pro)</span>
+        <h3 class="mt-2 text-sm font-semibold text-[#111827]">Automated reminders &amp; CMA CSV</h3>
+        <p class="mt-1.5 leading-relaxed text-[#4B5563]">
+          The optional Pro add-on schedules daily WP-Cron checks for trial-conversion, 6-month, and annual pre-renewal notices and exports a single UTF-8 BOM CMA evidence spreadsheet across orders and cancellations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Licensing -->
+  <section id="licensing" class="border-t border-[#D8D5CC] bg-white py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#1D3557]">Licensing</span>
+        <h2 class="mt-1.5 text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
+          Core plugin is free permanently. One-time licence for automated reminders &amp; agencies.
+        </h2>
+        <p class="mt-2 text-sm text-[#4B5563]">
+          No recurring SaaS subscription to comply with a subscription law. 14-day refund window on paid licences.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-3">
+        <div class="flex flex-col rounded-lg border border-[#D8D5CC] bg-[#FAF9F5] p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-[#111827]">Core Plugin (GPLv2)</h3>
+            <span class="rounded bg-[#ECEAE1] px-2 py-0.5 font-mono text-[11px] text-[#4B5563]">Open source</span>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2 border-b border-[#D8D5CC] pb-4">
+            <span class="text-3xl font-semibold tabular-nums text-[#111827]">£0</span>
+            <span class="text-xs text-[#4B5563]">free permanently</span>
+          </div>
+          <ul class="mt-4 flex-1 space-y-2 text-xs text-[#374151]">
+            <li>— Key Pre-Contract Information checkout box (s. 256)</li>
+            <li>— Explicit recurring button text &amp; consent timestamp (s. 257)</li>
+            <li>— <code>[subclear_cancel_hub]</code> online cancellation page (s. 260)</li>
+            <li>— Built-in statutory reminder schedule calculator</li>
+            <li>— HPOS compatible, zero external tracking</li>
+          </ul>
+          <a
+            href={SITE_CONFIG.freeZipPath}
+            download
+            class="mt-6 inline-flex w-full items-center justify-center rounded-md border border-[#C7C3B8] bg-white px-4 py-2.5 text-xs font-medium text-[#111827] hover:border-[#1D3557]"
+          >
+            Download Free Plugin (.zip) ↓
+          </a>
+        </div>
+
+        <div class="flex flex-col rounded-lg border-2 border-[#1D3557] bg-white p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-[#111827]">SubClear UK Pro</h3>
+            <span class="rounded bg-[#1D3557] px-2 py-0.5 font-mono text-[11px] text-white">Up to 3 stores</span>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2 border-b border-[#ECEAE1] pb-4">
+            <span class="text-3xl font-semibold tabular-nums text-[#111827]">£39</span>
+            <span class="text-xs text-[#4B5563]">one-time · no subscription</span>
+          </div>
+          <ul class="mt-4 flex-1 space-y-2 text-xs text-[#374151]">
+            <li>— Automated daily WP-Cron DMCC reminder dispatcher</li>
+            <li>— Trial-end, 6-month periodic &amp; annual renewal notices</li>
+            <li>— Deduplicated subscription meta log (never double-emails)</li>
+            <li>— 1-click CMA audit evidence CSV exporter (UTF-8 BOM)</li>
+            <li>— Instant ZIP download + 14-day refund window</li>
+          </ul>
+          <button
+            type="button"
+            data-plan-checkout="pro"
+            data-checkout-url={SITE_CONFIG.plans.pro.checkoutUrl}
+            data-mailto-fallback={proMailto}
+            class="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[#1D3557] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#13253E]"
+          >
+            Buy Pro Licence (£39)
+          </button>
+        </div>
+
+        <div class="flex flex-col rounded-lg border border-[#D8D5CC] bg-white p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-[#111827]">UK Agency Licence</h3>
+            <span class="rounded bg-[#ECEAE1] px-2 py-0.5 font-mono text-[11px] text-[#4B5563]">Up to 15 stores</span>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2 border-b border-[#ECEAE1] pb-4">
+            <span class="text-3xl font-semibold tabular-nums text-[#111827]">£99</span>
+            <span class="text-xs text-[#4B5563]">one-time · no subscription</span>
+          </div>
+          <ul class="mt-4 flex-1 space-y-2 text-xs text-[#374151]">
+            <li>— Everything in Pro across up to 15 client WooCommerce stores</li>
+            <li>— Multi-store JSON configuration export &amp; import</li>
+            <li>— Standardised DMCC rollout in under 5 minutes per client</li>
+            <li>— Direct engineer email support for WooCommerce hooks</li>
+            <li>— UK VAT invoice &amp; 14-day refund window</li>
+          </ul>
+          <button
+            type="button"
+            data-plan-checkout="agency"
+            data-checkout-url={SITE_CONFIG.plans.agency.checkoutUrl}
+            data-mailto-fallback={agencyMailto}
+            class="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-[#1D3557] bg-white px-4 py-2.5 text-xs font-medium text-[#1D3557] hover:bg-[#FAF9F5]"
+          >
+            Buy Agency Licence (£99)
+          </button>
+        </div>
+      </div>
+
+      <!-- Maker Note + Done-For-You UK Store Implementation -->
+      <div class="mt-8 grid gap-5 lg:grid-cols-12">
+        <div class="rounded-lg border border-[#D8D5CC] bg-[#FAF9F5] p-6 lg:col-span-7">
+          <h3 class="text-sm font-semibold text-[#111827]">Why I built SubClear UK</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-[13px]">
+            When SI 2026/1365 brought the UK DMCC subscription rules forward to 1 January 2027, most independent WooCommerce
+            merchants discovered that standard checkout themes still show a generic “Place order” button, hide renewal
+            schedules inside small print, and force subscribers to email support to cancel. SubClear UK packages the missing
+            checkout box, online cancellation hub, and statutory calendar into a clean GPLv2 plugin with zero cloud lock-in.
+          </p>
+        </div>
+        <div class="flex flex-col justify-between rounded-lg border border-[#D8D5CC] bg-[#ECEAE1] p-6 lg:col-span-5">
+          <div>
+            <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#1D3557]">Fixed-fee setup</span>
+            <h3 class="mt-1 text-sm font-semibold text-[#111827]">Need a full WooCommerce or Shopify DMCC rollout?</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#4B5563]">
+              Storefront checkout audit, custom theme integration, reminder email templates, and cancellation hub deployment
+              at a fixed £349 fee — payable after staging verification.
+            </p>
+          </div>
+          <a
+            href={dfyMailto}
+            class="mt-4 inline-flex w-fit items-center rounded-md border border-[#1D3557] bg-white px-4 py-2 text-xs font-medium text-[#1D3557] hover:bg-[#1D3557] hover:text-white"
+          >
+            Request fixed quote (£349)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateDmccMilestones, buildDmccScheduleCsv, type BillingCycle } from '../lib/dmccSchedule';
+
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+
+    function escHtml(str: string): string {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function readState() {
+      const trader = ($('f-trader')?.value || 'Your Company Ltd').trim();
+      const cycle = (($('f-cycle')?.value || 'monthly') as BillingCycle);
+      const price = ($('f-price')?.value || '24.00').trim();
+      const trialDays = Math.max(0, Math.min(365, parseInt($('f-trial-days')?.value || '0', 10) || 0));
+      const trialPrice = ($('f-trial-price')?.value || '0.00').trim();
+      const start = $('f-start')?.value || '2027-01-01';
+      const email = ($('f-email')?.value || 'support@example.co.uk').trim();
+      const cancelUrl = ($('f-cancel-url')?.value || 'https://example.co.uk/cancel-subscription/').trim();
+      return { trader, cycle, price, trialDays, trialPrice, start, email, cancelUrl };
+    }
+
+    function buildSnippet(s: ReturnType<typeof readState>): string {
+      const cycleLabel = s.cycle === 'annual' ? 'per year' : s.cycle === 'quarterly' ? 'every 3 months' : 'per month';
+      const trialLine =
+        s.trialDays > 0
+          ? `${s.trialDays}-day introductory period at £${s.trialPrice}, then £${s.price} ${cycleLabel} automatically until cancelled.`
+          : `No trial period. Charged £${s.price} ${cycleLabel} automatically until cancelled.`;
+      const coolingLine =
+        s.trialDays > 0
+          ? '14-day statutory cooling-off period on initial sign-up, after your trial converts to paid, and on any 12-month renewal.'
+          : '14-day statutory cooling-off period on initial sign-up and on any 12-month automatic renewal.';
+
+      return `<div style="margin:16px 0;padding:14px 16px;background:#faf9f5;border:1px solid #d8d5cc;border-left:4px solid #1d3557;border-radius:4px;font-family:system-ui,sans-serif;font-size:13px;line-height:1.5;color:#111827;">
+  <div style="font-weight:600;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5e2d9;">Key Pre-Contract Subscription Information (UK DMCC)</div>
+  <p style="margin:4px 0;"><strong>Trader:</strong> ${escHtml(s.trader)}</p>
+  <p style="margin:4px 0;"><strong>Recurring charge:</strong> £${escHtml(s.price)} ${cycleLabel} (auto-renews until cancelled)</p>
+  <p style="margin:4px 0;"><strong>Introductory terms:</strong> ${escHtml(trialLine)}</p>
+  <p style="margin:4px 0;"><strong>Cooling-off rights:</strong> ${escHtml(coolingLine)}</p>
+  <p style="margin:4px 0;"><strong>How to cancel online:</strong> <a href="${escHtml(s.cancelUrl)}" style="color:#1d3557;text-decoration:underline;">Cancel online without phone calls</a> (${escHtml(s.email)})</p>
+</div>`;
+    }
+
+    function render() {
+      const s = readState();
+      const snippet = buildSnippet(s);
+      const previewEl = document.getElementById('live-box-preview');
+      const codeEl = document.getElementById('html-snippet-code');
+      const tbody = document.getElementById('calendar-tbody');
+      if (previewEl) previewEl.innerHTML = snippet;
+      if (codeEl) codeEl.textContent = snippet;
+
+      const milestones = calculateDmccMilestones(s.start, s.cycle, s.trialDays);
+      if (tbody) {
+        tbody.innerHTML = milestones
+          .map(
+            (m) => `<tr>
+              <td class="px-3.5 py-2.5"><div class="font-medium text-[#111827]">${escHtml(m.label)}</div><div class="text-[11px] text-[#6B7280]">${escHtml(m.note)}</div></td>
+              <td class="px-3.5 py-2.5 font-mono font-medium whitespace-nowrap text-[#1D3557]">${escHtml(m.date)}</td>
+              <td class="px-3.5 py-2.5 font-mono text-[11px] whitespace-nowrap text-[#0F5257]">${escHtml(m.statute)}</td>
+            </tr>`
+          )
+          .join('');
+      }
+    }
+
+    ['f-trader', 'f-cycle', 'f-price', 'f-trial-days', 'f-trial-price', 'f-start', 'f-email', 'f-cancel-url'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', render);
+      document.getElementById(id)?.addEventListener('change', render);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = (btn as HTMLElement).dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.className =
+            (b as HTMLElement).dataset.tab === target
+              ? 'tab-btn cursor-pointer rounded bg-[#1D3557] px-3 py-1.5 text-white'
+              : 'tab-btn cursor-pointer rounded px-3 py-1.5 text-[#4B5563]';
+        });
+        ['preview', 'calendar', 'audit'].forEach((p) => {
+          document.getElementById(`pane-${p}`)?.classList.toggle('hidden', p !== target);
+        });
+      });
+    });
+
+    document.getElementById('btn-copy-html')?.addEventListener('click', async () => {
+      const code = document.getElementById('html-snippet-code')?.textContent || '';
+      await navigator.clipboard?.writeText(code);
+      const st = document.getElementById('copy-status');
+      if (st) {
+        st.textContent = 'Copied to clipboard';
+        setTimeout(() => (st.textContent = ''), 1800);
+      }
+    });
+
+    document.getElementById('btn-export-csv')?.addEventListener('click', () => {
+      const s = readState();
+      const rows = calculateDmccMilestones(s.start, s.cycle, s.trialDays);
+      const csv = buildDmccScheduleCsv(rows, s.trader, s.cycle);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SubClear-UK-DMCC-Schedule-${s.cycle}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    });
+
+    document.querySelectorAll('.audit-check').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const checked = document.querySelectorAll('.audit-check:checked').length;
+        const scoreEl = document.getElementById('audit-score');
+        if (scoreEl) scoreEl.textContent = `${checked} / 10 passed`;
+      });
+    });
+
+    render();
+  </script>
+</BaseLayout>

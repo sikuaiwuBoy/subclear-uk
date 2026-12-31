@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const sections = [
+  {
+    ref: 'DMCC s. 256 / Sch. 23',
+    title: '1. Isolated Key Pre-Contract Information right before checkout',
+    body: 'Buried T&Cs links are no longer enough for contracts entered on or after 1 January 2027. Give the subscriber a clean summary immediately before payment showing frequency, recurring total, trial-to-paid jump, cooling-off periods, and how to cancel.',
+  },
+  {
+    ref: 'DMCC s. 257',
+    title: '2. Explicit recurring payment button & zero pre-ticked traps',
+    body: 'Remove pre-selected "Subscribe & Save" defaults on product pages and ensure the final checkout CTA unambiguously states that clicking commits the buyer to recurring payments.',
+  },
+  {
+    ref: 'DMCC s. 258–259',
+    title: '3. Standalone statutory renewal reminders',
+    body: 'Send clean reminder notices ahead of trial-to-paid conversion, at least every 6 months on monthly/quarterly plans, and ahead of every 12-month automatic renewal — without burying them inside promotional newsletters.',
+  },
+  {
+    ref: 'DMCC s. 260 & s. 264–265',
+    title: '4. Frictionless online cancellation & dual 14-day cooling-off windows',
+    body: 'Subscribers who signed up online must be able to cancel online in a straightforward manner without phone calls, and receive a durable written confirmation email. Honour fresh 14-day cooling-off windows after trials convert and on 12-month renewals.',
+  },
+];
+---
+
+<BaseLayout
+  title="UK DMCC Act (SI 2026/1365) WooCommerce & Shopify Checklist | SubClear UK"
+  description="Plain-English merchant checklist for the UK DMCC Act subscription rules taking effect on 1 January 2027 (SI 2026/1365): pre-contract box, reminder notices, cooling-off windows, and online cancellation."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <nav class="text-xs text-[#4B5563]">
+      <a href="/" class="hover:text-[#1D3557] hover:underline">SubClear UK</a>
+      <span class="mx-1.5">/</span>
+      <span class="font-medium text-[#111827]">SI 2026/1365 Checklist</span>
+    </nav>
+
+    <div>
+      <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F5257]">
+        Effective 1 January 2027 · CMA Enforcement (up to 10% global turnover)
+      </p>
+      <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+        UK DMCC Subscription Compliance Checklist for WooCommerce &amp; Shopify
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-[#4B5563]">
+        Under the Digital Markets, Competition and Consumers Act 2024 (Commencement No. 4) Regulations 2026
+        (<code>SI 2026/1365</code>), new UK B2C subscription contracts entered on or after 1 January 2027 must satisfy four
+        concrete operational requirements.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      {sections.map((s) => (
+        <div class="rounded-lg border border-[#D8D5CC] bg-white p-5">
+          <span class="font-mono text-[11px] font-semibold text-[#0F5257]">{s.ref}</span>
+          <h2 class="mt-1.5 text-base font-semibold text-[#111827]">{s.title}</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#4B5563]">{s.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D8D5CC] bg-[#ECEAE1] p-5 text-xs">
+      <div class="max-w-lg">
+        <strong class="text-sm text-[#111827]">Implement on WooCommerce in 2 minutes</strong>
+        <p class="mt-1 text-[#4B5563]">Install the free open-source GPLv2 plugin or generate a Shopify HTML checkout box directly in your browser.</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href={SITE_CONFIG.freeZipPath} download class="rounded-md bg-[#1D3557] px-4 py-2 font-medium text-white hover:bg-[#13253E]">
+          Download Free WP Plugin ↓
+        </a>
+        <a href="/#generator" class="rounded-md border border-[#1D3557] bg-white px-4 py-2 font-medium text-[#1D3557] hover:bg-[#FAF9F5]">
+          Open Checkout Generator
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
