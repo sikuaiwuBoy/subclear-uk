@@ -376,6 +376,65 @@ const auditItems = [
     </div>
   </section>
 
+  <!-- Open Merchant Feedback & Feature Requests Board -->
+  <section id="feedback" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 lg:col-span-5">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#1D3557]">
+          Open feedback &amp; feature requests
+        </span>
+        <h2 class="mt-1.5 text-base font-semibold text-[#111827]">
+          WooCommerce hook issue, Shopify question, or feature request?
+        </h2>
+        <p class="mt-2 rounded-md border border-[#BFE0D8] bg-[#E8F4F1]/70 p-3 text-xs leading-relaxed text-[#0C3F43]">
+          Leave a note below (with your name or anonymously). As the independent developer behind SubClear UK, I personally read every single entry and prioritise plugin updates around real store requirements.
+        </p>
+
+        <form id="sc-comment-form" class="mt-4 space-y-3 text-xs">
+          <input type="text" id="sc-c-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="sc-c-topic" class="block font-medium text-[#111827]">Topic</label>
+              <select id="sc-c-topic" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-2.5 py-2 text-xs text-[#111827]">
+                <option value="feature">Feature request</option>
+                <option value="question">DMCC / plugin question</option>
+                <option value="bug">Theme or hook issue</option>
+                <option value="feedback">General feedback</option>
+              </select>
+            </div>
+            <div>
+              <label for="sc-c-name" class="block font-medium text-[#111827]">Name or store (optional)</label>
+              <input id="sc-c-name" type="text" maxlength="60" placeholder="e.g. Alex · Roastery UK" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-2.5 py-2 text-xs text-[#111827]" />
+            </div>
+          </div>
+          <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-[#4B5563]">
+            <input id="sc-c-anon" type="checkbox" class="h-3.5 w-3.5 rounded accent-[#1D3557]" />
+            <span>Post anonymously</span>
+          </label>
+          <div>
+            <label for="sc-c-body" class="block font-medium text-[#111827]">Your message</label>
+            <textarea id="sc-c-body" rows="4" maxlength="1200" required placeholder="Tell me which WooCommerce subscriptions plugin or checkout theme you run, or what feature would help most…" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#111827]"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="submit" id="sc-c-submit" class="cursor-pointer rounded-md bg-[#1D3557] px-4 py-2 text-xs font-medium text-white hover:bg-[#13253E]">
+              Post note
+            </button>
+            <span class="font-mono text-[10.5px] text-[#6B7280]">No account · links blocked</span>
+          </div>
+          <div id="sc-c-msg" class="hidden rounded border px-3 py-2 text-xs"></div>
+        </form>
+      </div>
+
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 lg:col-span-7">
+        <div class="flex items-center justify-between border-b border-[#ECEAE1] pb-3">
+          <h3 class="text-sm font-semibold text-[#111827]">Published notes</h3>
+          <span id="sc-c-count" class="font-mono text-[11px] text-[#6B7280]">Loading…</span>
+        </div>
+        <div id="sc-c-list" class="mt-4 space-y-3 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
   <script>
     import { calculateDmccMilestones, buildDmccScheduleCsv, type BillingCycle } from '../lib/dmccSchedule';
 
@@ -495,5 +554,113 @@ const auditItems = [
     });
 
     render();
+
+    // Live Community Comments Board (backed by Frankfurt Supabase community-api)
+    const API_BASE = 'https://pgsweihrwdbfnzablysj.supabase.co/functions/v1';
+    const listEl = document.getElementById('sc-c-list');
+    const countEl = document.getElementById('sc-c-count');
+    const cForm = document.getElementById('sc-comment-form') as HTMLFormElement | null;
+    const cMsg = document.getElementById('sc-c-msg');
+    const cAnon = document.getElementById('sc-c-anon') as HTMLInputElement | null;
+    const cName = document.getElementById('sc-c-name') as HTMLInputElement | null;
+
+    if (cAnon && cName) {
+      cAnon.addEventListener('change', () => {
+        cName.disabled = cAnon.checked;
+        if (cAnon.checked) cName.value = '';
+      });
+    }
+
+    function renderComments(items: Array<{ author_name: string; is_maker: boolean; topic: string; body: string; created_at: string }>) {
+      if (countEl) countEl.textContent = `${items.length} ${items.length === 1 ? 'note' : 'notes'}`;
+      if (!listEl) return;
+      if (items.length === 0) {
+        listEl.innerHTML = '<p class="text-[#6B7280]">No notes yet.</p>';
+        return;
+      }
+      listEl.innerHTML = items
+        .map((it) => {
+          const d = new Date(it.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+          const badge = it.is_maker
+            ? '<span class="rounded border border-[#BFE0D8] bg-[#E8F4F1] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#0F5257]">Maintainer</span>'
+            : '';
+          return `<article class="rounded-md border ${it.is_maker ? 'border-[#BFE0D8] bg-[#FAF9F5]' : 'border-[#ECEAE1] bg-white'} p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold text-[#111827]">${escHtml(it.author_name)}</span>
+                ${badge}
+                <span class="rounded border border-[#D8D5CC] bg-[#ECEAE1] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5563]">${escHtml(it.topic)}</span>
+              </div>
+              <time class="font-mono text-[10.5px] text-[#6B7280]">${escHtml(d)}</time>
+            </div>
+            <p class="mt-2 whitespace-pre-line leading-relaxed text-[#374151]">${escHtml(it.body)}</p>
+          </article>`;
+        })
+        .join('');
+    }
+
+    let currentItems: Array<{ author_name: string; is_maker: boolean; topic: string; body: string; created_at: string }> = [];
+    fetch(`${API_BASE}/community-api?site=subclear-uk&kind=comments`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.ok && Array.isArray(data.items)) {
+          currentItems = data.items;
+          renderComments(currentItems);
+        }
+      })
+      .catch(() => {
+        if (countEl) countEl.textContent = 'Offline';
+      });
+
+    cForm?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const bodyInput = document.getElementById('sc-c-body') as HTMLTextAreaElement | null;
+      const topicInput = document.getElementById('sc-c-topic') as HTMLSelectElement | null;
+      const hpInput = document.getElementById('sc-c-hp') as HTMLInputElement | null;
+      const submitBtn = document.getElementById('sc-c-submit') as HTMLButtonElement | null;
+      const text = (bodyInput?.value || '').trim();
+      if (text.length < 5) return;
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/community-api`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kind: 'comment',
+            site: 'subclear-uk',
+            locale: 'en',
+            author_name: cAnon?.checked ? '' : (cName?.value || '').trim(),
+            is_anonymous: Boolean(cAnon?.checked),
+            topic: topicInput?.value || 'feedback',
+            body: text,
+            hp: hpInput?.value || '',
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data?.ok) {
+          if (data.item) {
+            const makers = currentItems.filter((x) => x.is_maker);
+            const rest = currentItems.filter((x) => !x.is_maker);
+            currentItems = [...makers, data.item, ...rest];
+            renderComments(currentItems);
+          }
+          if (bodyInput) bodyInput.value = '';
+          if (cMsg) {
+            cMsg.className = 'rounded border border-[#BFE0D8] bg-[#E8F4F1] px-3 py-2 text-xs text-[#0F5257]';
+            cMsg.textContent = 'Thank you — your note has been published. I read every entry personally.';
+          }
+        } else if (cMsg) {
+          cMsg.className = 'rounded border border-[#E6C4C4] bg-[#FBF0F0] px-3 py-2 text-xs text-[#9E2A2B]';
+          cMsg.textContent = data?.error || 'Could not submit note.';
+        }
+      } catch {
+        if (cMsg) {
+          cMsg.className = 'rounded border border-[#E6C4C4] bg-[#FBF0F0] px-3 py-2 text-xs text-[#9E2A2B]';
+          cMsg.textContent = 'Network error — please try again.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
   </script>
 </BaseLayout>

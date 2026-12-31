@@ -4,6 +4,7 @@ export const SITE_CONFIG = {
   repoUrl: 'https://github.com/sikuaiwuBoy/subclear-uk',
   freeZipPath: '/downloads/subclear-uk-dmcc-v1.0.0.zip',
   supportEmail: 'support@packcrop.com',
+  supabaseApiBase: 'https://pgsweihrwdbfnzablysj.supabase.co/functions/v1',
   plans: {
     pro: {
       name: 'SubClear UK Pro (Single Store)',

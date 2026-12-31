@@ -9,7 +9,8 @@ import { SITE_CONFIG } from '../config/site';
     <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 space-y-3">
       <p>The SubClear UK checkout generator and statutory calendar run locally in your browser. Form inputs are never transmitted to a server.</p>
       <p>The SubClear UK WordPress plugin stores checkout disclosure timestamps and cancellation notices strictly inside your own WordPress database and makes zero outbound API requests.</p>
-      <p>Optional paid licence transactions are handled by Creem as Merchant of Record. Contact: <a href={`mailto:${SITE_CONFIG.supportEmail}`} class="font-mono text-xs text-[#1D3557] underline">{SITE_CONFIG.supportEmail}</a>.</p>
+      <p>Optional feedback submissions (open comments or voluntary checkout exit feedback) are stored in our EU database in Frankfurt (Supabase, region <code>eu-central-1</code>) using only a salted SHA-256 IP hash for anti-spam rate limiting — no raw IP addresses and no advertising cookies.</p>
+      <p>Optional paid licence transactions are handled by Creem as Merchant of Record (merchant account: PackCrop). Contact: <a href={`mailto:${SITE_CONFIG.supportEmail}`} class="font-mono text-xs text-[#1D3557] underline">{SITE_CONFIG.supportEmail}</a>.</p>
     </div>
   </article>
 </BaseLayout>

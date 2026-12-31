@@ -46,6 +46,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <a href="/#generator" class="transition hover:text-[#1D3557]">Checkout Generator</a>
           <a href="/uk-dmcc-woocommerce-checklist/" class="transition hover:text-[#1D3557]">SI 2026/1365 Checklist</a>
           <a href="/#licensing" class="transition hover:text-[#1D3557]">Licensing</a>
+          <a href="/#feedback" class="transition hover:text-[#1D3557]">Feedback</a>
           <a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[#1D3557]">GitHub (GPLv2)</a>
         </nav>
 
@@ -63,6 +64,92 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
 
+    <!-- Abandoned-Checkout Exit Reason Modal (Max 1x per session on returning from Creem tab) -->
+    <div
+      id="sc-exit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sc-exit-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#111827]/45 p-4"
+    >
+      <div class="w-full max-w-md rounded-lg border border-[#C7C3B8] bg-[#FAF9F5] p-6 shadow-lg">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[#1D3557]">
+              Quick anonymous question
+            </p>
+            <h2 id="sc-exit-title" class="mt-1 text-base font-semibold text-[#111827]">
+              What held you back from completing checkout?
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="sc-exit-close"
+            aria-label="Close"
+            class="cursor-pointer rounded px-1.5 py-0.5 text-sm text-[#6B7280] hover:bg-[#ECEAE1] hover:text-[#111827]"
+          >
+            ×
+          </button>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Completely optional and anonymous. I personally read every note to improve pricing, WooCommerce compatibility, or missing DMCC features.
+        </p>
+
+        <form id="sc-exit-form" class="mt-4 space-y-2.5 text-xs">
+          <input type="text" id="sc-exit-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <div class="space-y-1.5">
+            <label class="flex cursor-pointer items-center gap-2.5 rounded border border-[#D8D5CC] bg-white px-3 py-2 text-[#111827] hover:border-[#1D3557]">
+              <input type="radio" name="sc_reason" value="price_too_high" checked class="h-3.5 w-3.5 accent-[#1D3557]" />
+              <span>Price is too high for my store</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded border border-[#D8D5CC] bg-white px-3 py-2 text-[#111827] hover:border-[#1D3557]">
+              <input type="radio" name="sc_reason" value="accidental_or_browsing" class="h-3.5 w-3.5 accent-[#1D3557]" />
+              <span>Just checking / clicked by mistake</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded border border-[#D8D5CC] bg-white px-3 py-2 text-[#111827] hover:border-[#1D3557]">
+              <input type="radio" name="sc_reason" value="payment_or_invoice" class="h-3.5 w-3.5 accent-[#1D3557]" />
+              <span>Currency (USD vs GBP) or invoice issue</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded border border-[#D8D5CC] bg-white px-3 py-2 text-[#111827] hover:border-[#1D3557]">
+              <input type="radio" name="sc_reason" value="missing_feature" class="h-3.5 w-3.5 accent-[#1D3557]" />
+              <span>A specific WooCommerce / Shopify feature is missing</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded border border-[#D8D5CC] bg-white px-3 py-2 text-[#111827] hover:border-[#1D3557]">
+              <input type="radio" name="sc_reason" value="other" class="h-3.5 w-3.5 accent-[#1D3557]" />
+              <span>Other (tell me in your own words)</span>
+            </label>
+          </div>
+
+          <textarea
+            id="sc-exit-note"
+            rows="3"
+            maxlength="600"
+            placeholder="Optional: what did you need or what felt unclear?"
+            class="w-full rounded border border-[#C7C3B8] bg-white px-3 py-2 text-xs text-[#111827]"
+          ></textarea>
+
+          <div id="sc-exit-status" class="hidden rounded border border-[#BFE0D8] bg-[#E8F4F1] px-3 py-2 text-xs text-[#0F5257]"></div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              id="sc-exit-skip"
+              class="cursor-pointer rounded-md border border-[#C7C3B8] bg-white px-3.5 py-2 text-xs font-medium text-[#4B5563] hover:text-[#111827]"
+            >
+              Dismiss
+            </button>
+            <button
+              type="submit"
+              id="sc-exit-submit"
+              class="cursor-pointer rounded-md bg-[#1D3557] px-4 py-2 text-xs font-medium text-white hover:bg-[#13253E]"
+            >
+              Send feedback
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <footer class="mt-16 border-t border-[#D8D5CC] bg-[#ECEAE1]">
       <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-4 text-xs text-[#4B5563]">
         <div class="flex flex-wrap items-start justify-between gap-4">
@@ -74,6 +161,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           </div>
           <div class="flex flex-wrap items-center gap-4 font-medium text-[#111827]">
             <a href="/uk-dmcc-woocommerce-checklist/" class="hover:text-[#1D3557] hover:underline">Checklist</a>
+            <a href="/#feedback" class="hover:text-[#1D3557] hover:underline">Feedback</a>
             <a href="/privacy/" class="hover:text-[#1D3557] hover:underline">Privacy</a>
             <a href="/terms/" class="hover:text-[#1D3557] hover:underline">Terms &amp; Refunds</a>
             <a href={`mailto:${SITE_CONFIG.supportEmail}`} class="font-mono text-[11px] text-[#1D3557] hover:underline">
@@ -84,18 +172,103 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       </div>
     </footer>
 
-    <script is:inline>
-      document.addEventListener('click', function (ev) {
-        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-plan-checkout]') : null;
-        if (!btn) return;
-        var url = btn.getAttribute('data-checkout-url');
-        var mailto = btn.getAttribute('data-mailto-fallback');
-        if (url && /^https:\/\//.test(url)) {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        } else if (mailto) {
-          window.location.href = mailto;
+    <script is:inline define:vars={{ apiBase: SITE_CONFIG.supabaseApiBase }}>
+      (function () {
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-plan-checkout]') : null;
+          if (!btn) return;
+          var plan = btn.getAttribute('data-plan-checkout') || 'pro';
+          try {
+            sessionStorage.setItem('sc_pending_checkout', JSON.stringify({ plan: plan, openedAt: Date.now() }));
+          } catch (e) {}
+          var url = btn.getAttribute('data-checkout-url');
+          var mailto = btn.getAttribute('data-mailto-fallback');
+          if (url && /^https:\/\//.test(url)) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          } else if (mailto) {
+            window.location.href = mailto;
+          }
+        });
+
+        var modal = document.getElementById('sc-exit-modal');
+        var form = document.getElementById('sc-exit-form');
+        var closeBtn = document.getElementById('sc-exit-close');
+        var skipBtn = document.getElementById('sc-exit-skip');
+        var noteEl = document.getElementById('sc-exit-note');
+        var hpEl = document.getElementById('sc-exit-hp');
+        var statusEl = document.getElementById('sc-exit-status');
+        var submitBtn = document.getElementById('sc-exit-submit');
+        var activePlan = 'pro';
+
+        function hideModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
         }
-      });
+
+        function maybePromptExitReason() {
+          if (!modal) return;
+          try {
+            if (sessionStorage.getItem('sc_feedback_done') === '1') return;
+            var raw = sessionStorage.getItem('sc_pending_checkout');
+            if (!raw) return;
+            var parsed = JSON.parse(raw);
+            if (!parsed || !parsed.openedAt || Date.now() - parsed.openedAt < 2000) return;
+            activePlan = parsed.plan || 'pro';
+            sessionStorage.removeItem('sc_pending_checkout');
+            sessionStorage.setItem('sc_feedback_done', '1');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } catch (e) {}
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') maybePromptExitReason();
+        });
+        window.addEventListener('focus', maybePromptExitReason);
+        if (closeBtn) closeBtn.addEventListener('click', hideModal);
+        if (skipBtn) skipBtn.addEventListener('click', hideModal);
+        if (modal) {
+          modal.addEventListener('click', function (ev) {
+            if (ev.target === modal) hideModal();
+          });
+        }
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') hideModal();
+        });
+
+        if (form) {
+          form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var checked = form.querySelector('input[name="sc_reason"]:checked');
+            var reasonCode = checked ? checked.value : 'other';
+            var customNote = noteEl ? noteEl.value.trim() : '';
+            var hp = hpEl ? hpEl.value : '';
+            if (submitBtn) submitBtn.disabled = true;
+            fetch(apiBase + '/community-api', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                kind: 'checkout_feedback',
+                site: 'subclear-uk',
+                plan: activePlan,
+                locale: 'en',
+                reason_code: reasonCode,
+                custom_note: customNote,
+                hp: hp,
+              }),
+            })
+              .catch(function () {})
+              .finally(function () {
+                if (statusEl) {
+                  statusEl.textContent = 'Thank you for the candid feedback.';
+                  statusEl.classList.remove('hidden');
+                }
+                setTimeout(hideModal, 1400);
+              });
+          });
+        }
+      })();
     </script>
   </body>
 </html>
