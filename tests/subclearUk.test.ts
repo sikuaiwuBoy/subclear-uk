@@ -59,15 +59,23 @@ describe('WordPress.org GPL plugin ZIP & PHP security hygiene', () => {
 });
 
 describe.skipIf(!hasDist)('Built static dist/ invariants', () => {
-  it('builds all pages with self-hosted fonts, zero raw Creem hrefs, and downloadable plugin ZIP', () => {
+  it('builds all pages with self-hosted fonts, exit modal, feedback, supporters wall, zero raw Creem hrefs, and downloadable plugin ZIP', () => {
     const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
     expect(html).toContain('lang="en-GB"');
     expect(html).toContain('/downloads/subclear-uk-dmcc-v1.0.0.zip');
     expect(html).toContain('/logo.svg');
-    expect(html).not.toMatch(/<a\b[^>]*\bhref\s*=\s*["'][^"']*creem\.io/i);
-    expect(html).not.toMatch(/fonts\.googleapis\.com/i);
-    expect(html).not.toMatch(/fiverr\.com/i);
+    expect(html).toContain('sc-exit-modal');
+    expect(html).toContain('id="feedback"');
+    expect(html).toContain('/supporters/');
     expect(fs.existsSync(path.join(distDir, 'downloads', 'subclear-uk-dmcc-v1.0.0.zip'))).toBe(true);
     expect(fs.existsSync(path.join(distDir, 'uk-dmcc-woocommerce-checklist', 'index.html'))).toBe(true);
+    expect(fs.existsSync(path.join(distDir, 'supporters', 'index.html'))).toBe(true);
+
+    for (const rel of ['index.html', 'privacy/index.html', 'terms/index.html', 'supporters/index.html', 'uk-dmcc-woocommerce-checklist/index.html']) {
+      const page = fs.readFileSync(path.join(distDir, ...rel.split('/')), 'utf8');
+      expect(page).not.toMatch(/<a\b[^>]*\bhref\s*=\s*["'][^"']*creem\.io/i);
+      expect(page).not.toMatch(/fonts\.googleapis\.com/i);
+      expect(page).not.toMatch(/fiverr\.com/i);
+    }
   });
 });

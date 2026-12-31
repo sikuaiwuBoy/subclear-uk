@@ -21,4 +21,10 @@ export const SITE_CONFIG = {
       checkoutUrl: 'https://www.creem.io/product/prod_284zDRC4XBhuMiWuAFBcYn',
     },
   },
+  supportDonation: {
+    productId: 'prod_3S5aiSwXssj0m6Kkc922XM',
+    checkoutUrl: 'https://www.creem.io/product/prod_3S5aiSwXssj0m6Kkc922XM',
+    processorMinUsd: 1.0,
+    wallMinUsd: 0.01,
+  },
 };

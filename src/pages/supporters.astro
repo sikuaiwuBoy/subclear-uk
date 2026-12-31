@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const apiBase = SITE_CONFIG.supabaseApiBase;
+const donationUrl = SITE_CONFIG.supportDonation.checkoutUrl;
+---
+
+<BaseLayout
+  title="Support SubClear UK & Thank-You Wall | SubClear UK"
+  description="Voluntary one-time support for the free GPLv2 SubClear UK WooCommerce plugin and UK DMCC checkout generator — choose any amount from $0.01 and optionally appear by name or anonymously on the thank-you wall."
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12 space-y-10">
+    <div class="max-w-3xl">
+      <a href="/" class="font-mono text-[11px] text-[#1D3557] hover:underline">← Back to SubClear UK generator</a>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+        Support SubClear UK &amp; Thank-You Wall
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-[#4B5563]">
+        The core GPLv2 WooCommerce plugin, checkout HTML generator, and statutory DMCC reminder calendar are free
+        without an account or recurring SaaS fee. If SubClear UK saved your store legal prep time, you can support
+        ongoing maintenance with any one-time amount and optionally sign the thank-you wall below.
+      </p>
+    </div>
+
+    <!-- Multi-Tier + Flexible Custom Amount Card -->
+    <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 sm:p-7">
+      <div class="max-w-2xl">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F5257]">
+          Voluntary project support · One-time · No subscription
+        </span>
+        <h2 class="mt-1.5 text-lg font-semibold text-[#111827] sm:text-xl">
+          Choose a tier or custom amount (from $0.01)
+        </h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Pick a preset tier or enter any custom amount. Every contribution helps fund WooCommerce HPOS testing and ongoing SI 2026/1365 guidance updates.
+        </p>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-4">
+        {[
+          { val: '1.00', label: '$1', sub: 'Small thank-you' },
+          { val: '5.00', label: '$5', sub: 'Coffee / tea' },
+          { val: '15.00', label: '$15', sub: 'Store supporter' },
+          { val: '25.00', label: '$25', sub: 'Agency contribution' },
+        ].map((t, idx) => (
+          <button
+            type="button"
+            data-tier-val={t.val}
+            class={`sc-tier-btn cursor-pointer rounded-md border p-3.5 text-left transition ${
+              idx === 1
+                ? 'border-[#1D3557] bg-[#1D3557] text-white'
+                : 'border-[#D8D5CC] bg-[#FAF9F5] text-[#111827] hover:border-[#1D3557]'
+            }`}
+          >
+            <div class="font-mono text-lg font-semibold tabular-nums">{t.label}</div>
+            <div class={`mt-0.5 text-[11px] ${idx === 1 ? 'text-[#D6DFE9]' : 'text-[#4B5563]'}`}>{t.sub}</div>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-end gap-4 rounded-md border border-[#D8D5CC] bg-[#FAF9F5] p-4">
+        <div class="w-full sm:w-56">
+          <label for="sc-custom-amt" class="block text-xs font-medium text-[#111827]">
+            Custom amount in USD (≥ $0.01)
+          </label>
+          <div class="relative mt-1">
+            <span class="pointer-events-none absolute left-3 top-2 font-mono text-sm text-[#6B7280]">$</span>
+            <input
+              id="sc-custom-amt"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="5.00"
+              class="w-full rounded border border-[#C7C3B8] bg-white py-2 pl-7 pr-3 font-mono text-sm tabular-nums text-[#111827]"
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="sc-donate-cta"
+          class="cursor-pointer rounded-md bg-[#1D3557] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#13253E]"
+        >
+          Support SubClear UK ($5.00) →
+        </button>
+
+        <p id="sc-donate-note" class="w-full text-[11px] leading-relaxed text-[#4B5563]">
+          Processed securely via Creem (merchant account: <span class="font-mono text-[#111827]">PackCrop</span>, Pay What You Want, minimum $1.00 due to card-network processing fees). Enter your chosen amount on the checkout page — no recurring subscription.
+        </p>
+      </div>
+    </div>
+
+    <!-- Supporters Wall + Opt-In Registry -->
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 lg:col-span-5">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#1D3557]">
+          Thank-you wall registry
+        </span>
+        <h2 class="mt-1.5 text-base font-semibold text-[#111827]">
+          Your choice: public attribution or anonymous
+        </h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Supported the project? Optionally list your name or store below, or tick anonymous to appear simply as "Anonymous Supporter".
+        </p>
+
+        <form id="sc-supporter-form" class="mt-4 space-y-3 text-xs">
+          <input type="text" id="sc-s-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <label class="flex cursor-pointer items-center gap-2 rounded border border-[#ECEAE1] bg-[#FAF9F5] px-3 py-2 text-[#111827]">
+            <input id="sc-s-anon" type="checkbox" class="h-3.5 w-3.5 rounded accent-[#1D3557]" />
+            <span>Stay anonymous (displayed as "Anonymous Supporter")</span>
+          </label>
+          <div>
+            <label for="sc-s-name" class="block font-medium text-[#111827]">Name or store (optional)</label>
+            <input id="sc-s-name" type="text" maxlength="60" placeholder="e.g. Claire M. or Roastery UK" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#111827]" />
+          </div>
+          <div>
+            <label for="sc-s-amt" class="block font-medium text-[#111827]">Amount supported in $ (optional, ≥ 0.01)</label>
+            <input id="sc-s-amt" type="number" min="0.01" step="0.01" placeholder="e.g. 5.00 (leave blank to hide)" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 font-mono text-xs tabular-nums text-[#111827]" />
+          </div>
+          <div>
+            <label for="sc-s-note" class="block font-medium text-[#111827]">Short note (optional)</label>
+            <textarea id="sc-s-note" rows="3" maxlength="300" placeholder="A short note or wish for future plugin releases…" class="mt-1 w-full rounded border border-[#C7C3B8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#111827]"></textarea>
+          </div>
+          <button type="submit" id="sc-s-submit" class="w-full cursor-pointer rounded-md bg-[#0F5257] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#0A3C40]">
+            Add to Thank-You Wall
+          </button>
+          <div id="sc-s-feedback" class="hidden rounded border px-3 py-2 text-xs"></div>
+        </form>
+      </div>
+
+      <div class="rounded-lg border border-[#D8D5CC] bg-white p-6 lg:col-span-7">
+        <div class="flex items-center justify-between border-b border-[#ECEAE1] pb-3">
+          <h2 class="text-base font-semibold text-[#111827]">Supporters Thank-You Wall</h2>
+          <span id="sc-s-count" class="font-mono text-[11px] text-[#6B7280]">Loading…</span>
+        </div>
+        <div id="sc-s-list" class="mt-4 space-y-3 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ apiBase, donationUrl }}>
+    (function () {
+      var amtInput = document.getElementById('sc-custom-amt');
+      var ctaBtn = document.getElementById('sc-donate-cta');
+      var noteEl = document.getElementById('sc-donate-note');
+      var tierBtns = document.querySelectorAll('.sc-tier-btn');
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function syncAmountUi() {
+        var val = parseFloat(String((amtInput && amtInput.value) || '0').replace(',', '.'));
+        var valid = Number.isFinite(val) && val >= 0.01;
+        var cardOk = Number.isFinite(val) && val >= 1.0;
+        if (ctaBtn) {
+          ctaBtn.disabled = !valid;
+          ctaBtn.textContent = cardOk
+            ? 'Support SubClear UK ($' + val.toFixed(2) + ') →'
+            : valid
+              ? 'Request direct option ($' + val.toFixed(2) + ')'
+              : 'Enter amount ≥ $0.01';
+        }
+        if (noteEl) {
+          noteEl.textContent = cardOk
+            ? 'Processed securely via Creem (merchant account: PackCrop, Pay What You Want, minimum $1.00 due to card-network processing fees). Enter your chosen amount on the checkout page — no recurring subscription.'
+            : 'Card payment processors (Creem/Stripe) require a $1.00 minimum due to transaction fees. For symbolic contributions between $0.01 and $0.99, click above to request a direct option — and feel free to sign the thank-you wall below.';
+        }
+        tierBtns.forEach(function (b) {
+          var active = amtInput && b.getAttribute('data-tier-val') === parseFloat(amtInput.value || '0').toFixed(2);
+          b.className = 'sc-tier-btn cursor-pointer rounded-md border p-3.5 text-left transition ' +
+            (active ? 'border-[#1D3557] bg-[#1D3557] text-white' : 'border-[#D8D5CC] bg-[#FAF9F5] text-[#111827] hover:border-[#1D3557]');
+          var sub = b.children[1];
+          if (sub) sub.className = 'mt-0.5 text-[11px] ' + (active ? 'text-[#D6DFE9]' : 'text-[#4B5563]');
+        });
+      }
+
+      tierBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (amtInput) amtInput.value = b.getAttribute('data-tier-val') || '5.00';
+          syncAmountUi();
+        });
+      });
+      if (amtInput) amtInput.addEventListener('input', syncAmountUi);
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', function () {
+          var val = parseFloat(String((amtInput && amtInput.value) || '0').replace(',', '.'));
+          if (!Number.isFinite(val) || val < 0.01) return;
+          if (val >= 1.0 && donationUrl && /^https:\/\//.test(donationUrl)) {
+            window.open(donationUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            var subj = 'Voluntary support for SubClear UK ($' + val.toFixed(2) + ')';
+            window.location.href = 'mailto:support@packcrop.com?subject=' + encodeURIComponent(subj);
+          }
+        });
+      }
+      syncAmountUi();
+
+      var anonEl = document.getElementById('sc-s-anon');
+      var nameEl = document.getElementById('sc-s-name');
+      var amtWallEl = document.getElementById('sc-s-amt');
+      var noteWallEl = document.getElementById('sc-s-note');
+      var hpEl = document.getElementById('sc-s-hp');
+      var form = document.getElementById('sc-supporter-form');
+      var fbEl = document.getElementById('sc-s-feedback');
+      var listEl = document.getElementById('sc-s-list');
+      var countEl = document.getElementById('sc-s-count');
+      var items = [];
+
+      if (anonEl && nameEl) {
+        anonEl.addEventListener('change', function () {
+          nameEl.disabled = anonEl.checked;
+          if (anonEl.checked) nameEl.value = '';
+        });
+      }
+
+      function renderWall() {
+        if (countEl) countEl.textContent = items.length + (items.length === 1 ? ' supporter' : ' supporters');
+        if (!listEl) return;
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="rounded-md border border-dashed border-[#C7C3B8] bg-[#FAF9F5] p-5 leading-relaxed text-[#4B5563]">This wall has just launched and intentionally contains zero fabricated names. If SubClear UK helped your store prepare for SI 2026/1365 and you chose to support it, you can add your name or sign anonymously on the left.</div>';
+          return;
+        }
+        listEl.innerHTML = items.map(function (row) {
+          var d = new Date(row.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+          var amtBadge = row.amount_eur !== null && row.amount_eur !== undefined
+            ? '<span class="rounded border border-[#BFE0D8] bg-[#E8F4F1] px-2 py-0.5 font-mono text-[10.5px] font-medium tabular-nums text-[#0F5257]">$' + Number(row.amount_eur).toFixed(2) + '</span>'
+            : '';
+          return '<div class="flex flex-wrap items-start justify-between gap-2 rounded-md border border-[#ECEAE1] bg-[#FAF9F5] p-4">' +
+            '<div class="space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-semibold text-[#111827]">' + esc(row.display_name) + '</span>' + amtBadge + '</div>' +
+            (row.note ? '<p class="leading-relaxed text-[#374151]">' + esc(row.note) + '</p>' : '') +
+            '</div><time class="font-mono text-[10.5px] text-[#6B7280]">' + esc(d) + '</time></div>';
+        }).join('');
+      }
+
+      renderWall();
+      fetch(apiBase + '/community-api?site=subclear-uk&kind=supporters')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.ok && Array.isArray(d.items)) {
+            items = d.items;
+            renderWall();
+          }
+        })
+        .catch(function () {});
+
+      if (form) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var btn = document.getElementById('sc-s-submit');
+          var rawAmt = amtWallEl ? amtWallEl.value.trim() : '';
+          var parsedAmt = rawAmt ? parseFloat(rawAmt.replace(',', '.')) : null;
+          if (parsedAmt !== null && (!Number.isFinite(parsedAmt) || parsedAmt < 0.01)) {
+            if (fbEl) {
+              fbEl.className = 'rounded border border-[#E6C4C4] bg-[#FBF0F0] px-3 py-2 text-xs text-[#9E2A2B]';
+              fbEl.textContent = 'Please enter a valid amount of $0.01 or more (or leave blank).';
+            }
+            return;
+          }
+          if (btn) btn.disabled = true;
+          fetch(apiBase + '/community-api', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              kind: 'supporter',
+              site: 'subclear-uk',
+              display_name: anonEl && anonEl.checked ? '' : nameEl ? nameEl.value.trim() : '',
+              is_anonymous: Boolean(anonEl && anonEl.checked),
+              amount_eur: parsedAmt,
+              note: noteWallEl ? noteWallEl.value.trim() : '',
+              hp: hpEl ? hpEl.value : '',
+            }),
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (res.ok && res.d && res.d.ok) {
+                if (res.d.item) {
+                  items = [res.d.item].concat(items);
+                  renderWall();
+                }
+                if (nameEl) nameEl.value = '';
+                if (amtWallEl) amtWallEl.value = '';
+                if (noteWallEl) noteWallEl.value = '';
+                if (fbEl) {
+                  fbEl.className = 'rounded border border-[#BFE0D8] bg-[#E8F4F1] px-3 py-2 text-xs text-[#0F5257]';
+                  fbEl.textContent = 'Thank you — your entry is now live on the wall.';
+                }
+              } else if (fbEl) {
+                fbEl.className = 'rounded border border-[#E6C4C4] bg-[#FBF0F0] px-3 py-2 text-xs text-[#9E2A2B]';
+                fbEl.textContent = (res.d && res.d.error) || 'Could not save entry.';
+              }
+            })
+            .catch(function () {
+              if (fbEl) {
+                fbEl.className = 'rounded border border-[#E6C4C4] bg-[#FBF0F0] px-3 py-2 text-xs text-[#9E2A2B]';
+                fbEl.textContent = 'Network error — please try again.';
+              }
+            })
+            .finally(function () {
+              if (btn) btn.disabled = false;
+            });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -11,6 +11,7 @@ interface Props {
 const { title, description, jsonLd } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE_CONFIG.siteUrl).toString();
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const isSupportersPage = Astro.url.pathname.startsWith('/supporters');
 ---
 
 <!doctype html>
@@ -42,11 +43,12 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <span class="text-[15px] font-semibold tracking-tight text-[#111827]">SubClear UK</span>
         </a>
 
-        <nav class="hidden items-center gap-6 text-xs font-medium text-[#4B5563] md:flex">
+        <nav class="hidden items-center gap-5 text-xs font-medium text-[#4B5563] md:flex">
           <a href="/#generator" class="transition hover:text-[#1D3557]">Checkout Generator</a>
           <a href="/uk-dmcc-woocommerce-checklist/" class="transition hover:text-[#1D3557]">SI 2026/1365 Checklist</a>
           <a href="/#licensing" class="transition hover:text-[#1D3557]">Licensing</a>
           <a href="/#feedback" class="transition hover:text-[#1D3557]">Feedback</a>
+          <a href="/supporters/" class="transition hover:text-[#1D3557]">Support</a>
           <a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[#1D3557]">GitHub (GPLv2)</a>
         </nav>
 
@@ -63,6 +65,30 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <main class="flex-1">
       <slot />
     </main>
+
+    <!-- Quiet, Dismissible Voluntary Support Micro-Widget -->
+    {!isSupportersPage && (
+      <div
+        id="sc-support-pill"
+        class="fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-md border border-[#C7C3B8] bg-[#FAF9F5]/95 px-3 py-2 text-xs shadow-sm backdrop-blur-xs sm:inline-flex"
+      >
+        <a
+          href="/supporters/"
+          class="inline-flex items-center gap-2 font-medium text-[#1D3557] hover:underline"
+        >
+          <span class="inline-block h-2 w-2 rounded-full bg-[#0F5257]" aria-hidden="true"></span>
+          <span>Support SubClear UK · Wall</span>
+        </a>
+        <button
+          type="button"
+          id="sc-support-pill-close"
+          aria-label="Dismiss support link"
+          class="ml-1 cursor-pointer text-[#6B7280] hover:text-[#111827]"
+        >
+          ×
+        </button>
+      </div>
+    )}
 
     <!-- Abandoned-Checkout Exit Reason Modal (Max 1x per session on returning from Creem tab) -->
     <div
@@ -162,6 +188,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <div class="flex flex-wrap items-center gap-4 font-medium text-[#111827]">
             <a href="/uk-dmcc-woocommerce-checklist/" class="hover:text-[#1D3557] hover:underline">Checklist</a>
             <a href="/#feedback" class="hover:text-[#1D3557] hover:underline">Feedback</a>
+            <a href="/supporters/" class="hover:text-[#1D3557] hover:underline">Support &amp; Wall</a>
             <a href="/privacy/" class="hover:text-[#1D3557] hover:underline">Privacy</a>
             <a href="/terms/" class="hover:text-[#1D3557] hover:underline">Terms &amp; Refunds</a>
             <a href={`mailto:${SITE_CONFIG.supportEmail}`} class="font-mono text-[11px] text-[#1D3557] hover:underline">
@@ -174,13 +201,31 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <script is:inline define:vars={{ apiBase: SITE_CONFIG.supabaseApiBase }}>
       (function () {
+        var pill = document.getElementById('sc-support-pill');
+        var pillClose = document.getElementById('sc-support-pill-close');
+        try {
+          if (pill && sessionStorage.getItem('sc_pill_hidden') === '1') {
+            pill.classList.add('hidden');
+            pill.classList.remove('sm:inline-flex');
+          }
+        } catch (e) {}
+        if (pillClose && pill) {
+          pillClose.addEventListener('click', function () {
+            pill.classList.add('hidden');
+            pill.classList.remove('sm:inline-flex');
+            try { sessionStorage.setItem('sc_pill_hidden', '1'); } catch (e) {}
+          });
+        }
+
         document.addEventListener('click', function (ev) {
           var btn = ev.target && ev.target.closest ? ev.target.closest('[data-plan-checkout]') : null;
           if (!btn) return;
           var plan = btn.getAttribute('data-plan-checkout') || 'pro';
-          try {
-            sessionStorage.setItem('sc_pending_checkout', JSON.stringify({ plan: plan, openedAt: Date.now() }));
-          } catch (e) {}
+          if (plan !== 'donation') {
+            try {
+              sessionStorage.setItem('sc_pending_checkout', JSON.stringify({ plan: plan, openedAt: Date.now() }));
+            } catch (e) {}
+          }
           var url = btn.getAttribute('data-checkout-url');
           var mailto = btn.getAttribute('data-mailto-fallback');
           if (url && /^https:\/\//.test(url)) {
