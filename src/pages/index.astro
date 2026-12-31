@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 
-const proMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Pro (£39 one-time)')}`;
-const agencyMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Agency Licence (£99 one-time)')}`;
+const proMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Pro ($49 one-time)')}`;
+const agencyMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('Order SubClear UK Agency Licence ($119 one-time)')}`;
 const dfyMailto = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent('UK Store DMCC Audit & Setup Inquiry (£349 fixed fee)')}`;
 
 const jsonLd = [
@@ -15,9 +15,9 @@ const jsonLd = [
     operatingSystem: 'WordPress / WooCommerce, Browser-Local Web Tool',
     url: `${SITE_CONFIG.siteUrl}/`,
     offers: [
-      { '@type': 'Offer', price: '0', priceCurrency: 'GBP', name: 'Core Plugin & Generator (GPLv2)' },
-      { '@type': 'Offer', price: '39.00', priceCurrency: 'GBP', name: 'SubClear UK Pro (Single Store)' },
-      { '@type': 'Offer', price: '99.00', priceCurrency: 'GBP', name: 'SubClear UK Agency (15 Stores)' },
+      { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Core Plugin & Generator (GPLv2)' },
+      { '@type': 'Offer', price: '49.00', priceCurrency: 'USD', name: 'SubClear UK Pro (Single Store)' },
+      { '@type': 'Offer', price: '119.00', priceCurrency: 'USD', name: 'SubClear UK Agency (15 Stores)' },
     ],
   },
 ];
@@ -152,7 +152,7 @@ const auditItems = [
 
           <!-- Tab 1: Live Preview & HTML -->
           <div id="pane-preview" class="p-5 space-y-4">
-            <div id="live-box-preview" class="rounded border border-[#D8D5CC] border-l-4 border-l-[#1D3557] bg-[#FAF9F5] p-4 text-xs leading-relaxed"></div>
+            <div id="live-box-preview"></div>
             <div>
               <div class="mb-1.5 flex items-center justify-between text-[11px] font-mono text-[#4B5563]">
                 <span>EMBEDDABLE HTML SNIPPET (SHOPIFY / CUSTOM CHECKOUT)</span>
@@ -278,8 +278,8 @@ const auditItems = [
             <span class="rounded bg-[#1D3557] px-2 py-0.5 font-mono text-[11px] text-white">Up to 3 stores</span>
           </div>
           <div class="mt-4 flex items-baseline gap-2 border-b border-[#ECEAE1] pb-4">
-            <span class="text-3xl font-semibold tabular-nums text-[#111827]">£39</span>
-            <span class="text-xs text-[#4B5563]">one-time · no subscription</span>
+            <span class="text-3xl font-semibold tabular-nums text-[#111827]">$49</span>
+            <span class="text-xs text-[#4B5563]">one-time (~£39) · no subscription</span>
           </div>
           <ul class="mt-4 flex-1 space-y-2 text-xs text-[#374151]">
             <li>— Automated daily WP-Cron DMCC reminder dispatcher</li>
@@ -295,7 +295,7 @@ const auditItems = [
             data-mailto-fallback={proMailto}
             class="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[#1D3557] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#13253E]"
           >
-            Buy Pro Licence (£39)
+            Buy Pro Licence ($49)
           </button>
         </div>
 
@@ -305,8 +305,8 @@ const auditItems = [
             <span class="rounded bg-[#ECEAE1] px-2 py-0.5 font-mono text-[11px] text-[#4B5563]">Up to 15 stores</span>
           </div>
           <div class="mt-4 flex items-baseline gap-2 border-b border-[#ECEAE1] pb-4">
-            <span class="text-3xl font-semibold tabular-nums text-[#111827]">£99</span>
-            <span class="text-xs text-[#4B5563]">one-time · no subscription</span>
+            <span class="text-3xl font-semibold tabular-nums text-[#111827]">$119</span>
+            <span class="text-xs text-[#4B5563]">one-time (~£95) · no subscription</span>
           </div>
           <ul class="mt-4 flex-1 space-y-2 text-xs text-[#374151]">
             <li>— Everything in Pro across up to 15 client WooCommerce stores</li>
@@ -322,7 +322,7 @@ const auditItems = [
             data-mailto-fallback={agencyMailto}
             class="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-[#1D3557] bg-white px-4 py-2.5 text-xs font-medium text-[#1D3557] hover:bg-[#FAF9F5]"
           >
-            Buy Agency Licence (£99)
+            Buy Agency Licence ($119)
           </button>
         </div>
       </div>

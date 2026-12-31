@@ -7,15 +7,17 @@ export const SITE_CONFIG = {
   plans: {
     pro: {
       name: 'SubClear UK Pro (Single Store)',
-      priceLabel: '£39',
-      productId: '',
-      checkoutUrl: '',
+      priceLabel: '$49',
+      gbpApprox: '~£39',
+      productId: 'prod_5RchmZA54ovDRFmf79BOr9',
+      checkoutUrl: 'https://www.creem.io/product/prod_5RchmZA54ovDRFmf79BOr9',
     },
     agency: {
       name: 'SubClear UK Agency (Up to 15 Stores)',
-      priceLabel: '£99',
-      productId: '',
-      checkoutUrl: '',
+      priceLabel: '$119',
+      gbpApprox: '~£95',
+      productId: 'prod_284zDRC4XBhuMiWuAFBcYn',
+      checkoutUrl: 'https://www.creem.io/product/prod_284zDRC4XBhuMiWuAFBcYn',
     },
   },
 };
